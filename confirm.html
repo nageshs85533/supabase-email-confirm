@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Confirm Email</title>
+</head>
+<body>
+    <h1>Confirming…</h1>
+    <pre id="out"></pre>
+    <script>const out = document.getElementById('out');
+
+    // Read query string and fragment
+    const qp = new URLSearchParams(window.location.search);
+    const frag = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+
+    const token = qp.get('token') || frag.get('token') || qp.get('access_token') || frag.get('access_token');
+    const email = qp.get('email') || frag.get('email');
+
+    out.textContent = JSON.stringify({ token, email }, null, 2);
+
+    // Example: redirect to your mobile app deep link (if you support it)
+    // if (token) window.location = `myapp://confirm?token=${encodeURIComponent(token)}&email=${encodeURIComponent(email||'')}`;
+
+    // Example: POST to your backend to complete confirmation
+    // fetch('https://your-backend.example.com/api/confirm', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({token, email})})
+    //   .then(r=>r.json()).then(j=>out.textContent = JSON.stringify(j, null, 2)).catch(e=>out.textContent = e.message);</script>
+</body>
+</html>
